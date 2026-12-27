@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.py[cod]
+build/
+dist/
+*.spec
+.pytest_cache/
+release_output/
+*.docx
+!docs/assets/*
+docs/marketing_materials.md
+docs/assets/video_*check*.png
+docs/assets/cover_mbd_2x1.png
+docs/assets/cover_square_800.png
+scripts/make_demo_video.py

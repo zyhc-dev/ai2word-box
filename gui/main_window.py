@@ -29,6 +29,7 @@ from PySide6.QtWidgets import (
     QScrollArea,
     QSizePolicy,
     QStackedWidget,
+    QStatusBar,
     QVBoxLayout,
     QWidget,
 )
@@ -708,6 +709,31 @@ class AI2WordMainWindow(QMainWindow):
 
         body_layout.addLayout(right_col, 40)
         root_layout.addWidget(body, 1)
+
+        # 底部状态栏：克制零弹窗官网与教程入口
+        status_bar = QStatusBar()
+        self.setStatusBar(status_bar)
+        status_bar.showMessage("纯本地离线公式排版引擎就绪 · 100% 免费开源")
+
+        link_style = (
+            "QPushButton { border: none; background: transparent; color: #1D4ED8; "
+            "font-size: 12px; font-weight: 600; padding: 2px 8px; } "
+            "QPushButton:hover { color: #1E40AF; text-decoration: underline; }"
+        )
+        btn_site = QPushButton("🌐 更多免费工具与模板(官网) ↗")
+        btn_site.setCursor(Qt.CursorShape.PointingHandCursor)
+        btn_site.setStyleSheet(link_style)
+        btn_site.setToolTip("访问轻效工具箱官网获取更新与全部免费学习/求职模板")
+        btn_site.clicked.connect(lambda: QDesktopServices.openUrl(QUrl("https://zyhc-dev.github.io/")))
+
+        btn_bili = QPushButton("📺 作者 B 站教程 ↗")
+        btn_bili.setCursor(Qt.CursorShape.PointingHandCursor)
+        btn_bili.setStyleSheet(link_style)
+        btn_bili.setToolTip("前往 B 站查看使用视频与新工具上新通知")
+        btn_bili.clicked.connect(lambda: QDesktopServices.openUrl(QUrl("https://space.bilibili.com/357812388")))
+
+        status_bar.addPermanentWidget(btn_site)
+        status_bar.addPermanentWidget(btn_bili)
 
     # ------------------------ 交互逻辑 ------------------------
 
